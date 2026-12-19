@@ -30,6 +30,26 @@
 Biopython README file
 =====================
 
+UniProt search results in this fork
+-----------------------------------
+
+This fork of `Biopython <https://github.com/biopython/biopython>`_ includes
+a fix for indexing and slicing paginated UniProt search results. Negative
+indices, reverse slices, stepped slices and empty slices follow Python's
+sequence semantics, with additional pages fetched only when needed.
+
+To install this development version from the fork::
+
+    python -m pip install "git+https://github.com/kaans13/biopython.git@master"
+
+Installation from source requires Python 3.11 or newer and a C compiler.
+From a source checkout, run the regression tests in the ``Tests`` directory::
+
+    python -m unittest test_UniProt_offline
+
+The upstream project description, documentation and release information
+follow below. The badges above refer to upstream Biopython.
+
 The Biopython Project is an international association of developers of freely
 available Python tools for computational molecular biology.
 
