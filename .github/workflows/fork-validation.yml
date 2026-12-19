@@ -1,0 +1,36 @@
+name: Fork validation
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: ${{ matrix.os }} / Python ${{ matrix.python-version }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-2022]
+        python-version: ["3.11", "3.15"]
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install Biopython from the fork
+        run: python -m pip install .
+
+      - name: Test UniProt search results
+        working-directory: Tests
+        run: python -m unittest -v test_UniProt_offline
+
+      - name: Run the offline test suite
+        working-directory: Tests
+        run: python run_tests.py --offline
